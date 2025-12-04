@@ -1,0 +1,58 @@
+<template>
+    <lightning-card variant="narrow" icon-name="standard:document">
+        <h1 slot="title">Files ({fileslength})</h1>
+
+        <!-- Spinner -->
+        <div class="slds-size_1-of-1 slds-is-relative">      
+            <lightning-spinner variant="base" size="medium" if:true={isLoading}></lightning-spinner>  
+
+            <!-- File Table -->
+            <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+                <thead>
+                    <tr class="slds-line-height_reset">
+                        <th>#</th>
+                        <th>Title</th>
+                        <th>Owner</th>
+                        <th>Last Modified</th>
+                        <th>Size</th>
+                        <th>File Type</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <template for:each={fileslist} for:item="record">
+                        <tr key={record.ContentDocumentId}>
+                            <td>{record.rowNumber}</td>
+                            <td><a href={record.recordUrl}>{record.Title}</a></td>
+                            <td>{record.Owner}</td>
+                            <td>
+                                <lightning-formatted-date-time 
+                                    value={record.Lastmodified} 
+                                    year="numeric" month="numeric" day="numeric"  
+                                    hour="2-digit" minute="2-digit">
+                                </lightning-formatted-date-time>
+                            </td>
+                            <td>{record.fileSize}</td>
+                            <td>{record.fileType}</td>
+                            <td align="center">
+                                <lightning-button-icon 
+                                    icon-name="utility:delete" 
+                                    alternative-text="Delete" 
+                                    data-id={record.ContentDocumentId} 
+                                    onclick={handleDelete}>
+                                </lightning-button-icon>
+                            </td>
+                        </tr>
+                    </template>
+
+                    <!-- Message if no files -->
+                    <template if:true={isFilesEmpty}>
+                        <tr>
+                            <td colspan="7" style="text-align:center;">No files available</td>
+                        </tr>
+                    </template>
+                </tbody>
+            </table>
+        </div>
+    </lightning-card>
+</template>

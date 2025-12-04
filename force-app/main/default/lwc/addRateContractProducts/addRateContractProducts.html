@@ -1,0 +1,50 @@
+<template>
+    <div>
+        <template if:false={productSelected}>
+            <lightning-messages></lightning-messages>
+            <lightning-layout multiple-rows>
+                <lightning-layout-item size="6" padding="around-small"></lightning-layout-item>
+                <lightning-layout-item size="6" padding="around-small">
+                    <lightning-input type="search" placeholder="Search Product Code" onchange={handleSearch}></lightning-input>
+                </lightning-layout-item>
+            </lightning-layout>
+            <div style="border-top: 1px solid rgb(221 219 218);height: 500px;">
+                <!-- datatable -->
+                <lightning-datatable
+                                data-id="datatable"
+                                key-field="Id"
+                                data={data}
+                                columns={columns}
+                                enable-infinite-loading
+                                onloadmore={loadMoreData}
+                                selected-rows={selectedRows} onrowselection={handleRowSelection}>
+                </lightning-datatable><br/>
+                <!-- /datatable -->
+                <div align="Center">
+                    <lightning-button disabled={disable1} variant="Neutral" label="Cancel" title="Cancel" onclick={cancel}></lightning-button>&nbsp;&nbsp;
+                    <lightning-button disabled={disable1} variant="Brand" label="Next" title="Next" onclick={next}></lightning-button>
+                </div>
+            </div>
+        </template>
+        <template if:true={productSelected}>
+            <div>
+                <lightning-datatable
+                                data-id="datatable1"
+                                key-field="Id"
+                                data={selectedData}
+                                columns={columns1}
+                                hide-checkbox-column="true"
+                                oncellchange={handleCellChange}
+                                errors={errors}
+                                show-row-number-column="true"
+                                suppress-bottom-bar="true">
+                </lightning-datatable>
+                <!-- /datatable -->
+            </div><br/>
+            <div align="Center">
+                <lightning-button disabled={disable2} variant="Neutral" label="Previous" title="Previous" onclick={previous} slot="actions"></lightning-button>&nbsp;&nbsp;
+                <lightning-button disabled={disable2} variant="Brand" label="Save" title="Save" onclick={save}></lightning-button>
+            </div>
+        </template>
+    </div>
+</template>

@@ -1,0 +1,15 @@
+<template>
+    <div>
+        <lightning-card title="Locked Accounts" icon-name="standard:contact">            
+            <template if:true={data}>
+                <lightning-button icon-name="utility:download" label="Download CSV" title="Download CSV File"
+                            onclick={downloadCSVFile} variant="brand" slot="actions"></lightning-button>
+                <div class="slds-m-around_medium">
+                    <!-- Datatable component -->
+                    <lightning-datatable columns={columns} data={data} hide-checkbox-column="true" key-field="id">
+                    </lightning-datatable>
+                </div>
+            </template>
+        </lightning-card>
+    </div>
+</template>

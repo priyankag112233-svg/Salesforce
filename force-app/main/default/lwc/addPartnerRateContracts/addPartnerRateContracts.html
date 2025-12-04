@@ -1,0 +1,22 @@
+<template>
+    <div>
+        <div>
+            <lightning-datatable
+                            data-id="datatable1"
+                            key-field="Id"
+                            data={data}
+                            columns={columns}
+                            hide-checkbox-column="true"
+                            oncellchange={handleCellChange}
+                            errors={errors}
+                            show-row-number-column="true"
+                            suppress-bottom-bar="true">
+            </lightning-datatable>
+            <!-- /datatable -->
+        </div><br/>
+        <div align="Center">
+            <lightning-button disabled={disable1} variant="Neutral" label="Cancel" title="Cancel" onclick={cancel}></lightning-button>&nbsp;&nbsp;
+            <lightning-button disabled={disable2} variant="Brand" label="Save" title="Save" onclick={save}></lightning-button>
+        </div>
+    </div>
+</template>

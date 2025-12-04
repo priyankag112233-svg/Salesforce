@@ -1,0 +1,110 @@
+<template>
+    <!-- Modal for Uploading File -->
+    <template if:true={addFile}>
+        <section 
+            role="dialog" tabindex="-1" 
+            aria-labelledby="modal-heading-01" 
+            aria-modal="true" 
+            aria-describedby="modal-content-id-1" 
+            class={modalClasses}>
+            
+            <div class="slds-modal__container">
+                <!-- Modal Header -->
+                <header class="slds-modal__header">
+                    <h2 id="modal-heading-01" class="slds-modal__title slds-hyphenate">Upload File</h2>
+                </header>
+
+                <!-- Modal Spinner & Content -->
+                <div class="slds-size_1-of-1 slds-is-relative">
+                    <lightning-spinner 
+                        variant="brand" 
+                        alternative-text="Loading" 
+                        size="medium" 
+                        if:true={isLoading}>
+                    </lightning-spinner>
+
+                    <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                        <div class="slds-box">
+                            <!-- File Type Picklist -->
+                            <template if:true={typeValues.data}>
+                                <lightning-combobox 
+                                    name="fileType" 
+                                    label="File Type" 
+                                    value={fileType} 
+                                    options={typeValues.data.values} 
+                                    onchange={handleFileTypeChange}>
+                                </lightning-combobox>
+                            </template>
+                        </div>
+
+                        <!-- File Input -->
+                        <div class="slds-m-around_medium">
+                            <lightning-input 
+                                type="file" 
+                                accept=".xlsx,.xls,.csv,.png,.doc,.docx,.pdf" 
+                                label="Attachment" 
+                                onchange={handleFileSelect}>
+                            </lightning-input>
+                        </div>
+
+                        <!-- Selected File Name -->
+                        <template if:true={fileData}>
+                            <p>{fileData.filename}</p>
+                        </template>
+                    </div>
+
+                    <!-- Modal Footer -->
+                    <footer class="slds-modal__footer">
+                        <lightning-button 
+                            variant="neutral" 
+                            label="Close" 
+                            onclick={closeModal} 
+                            class="slds-m-left_x-small">
+                        </lightning-button>
+                        <lightning-button 
+                            variant="brand" 
+                            label="Save" 
+                            onclick={handleUpload} 
+                            class="slds-m-left_x-small">
+                        </lightning-button>
+                    </footer>
+                </div>
+            </div>
+        </section>
+        <div class={modalBackdropClasses}></div>
+    </template>
+
+    <!-- Files Card -->
+    <lightning-card variant="narrow" icon-name="standard:document">
+        <h1 slot="title">Files ({filesLength})</h1>
+        <lightning-button 
+            label="Add Files" 
+            onclick={openUploadModal} 
+            slot="actions">
+        </lightning-button>
+
+        <div class="slds-grid slds-wrap slds-size_1-of-1">
+            <template if:true={filesList}>
+                <template for:each={filesList} for:item="file" for:index="index">
+                    <div key={file.ContentDocumentId} style="margin-left: 5%;" class="slds-p-around_x-small slds-col slds-size_1-of-3">
+                        <a href={file.recordUrl}>{file.Title}</a>
+                        <p>
+                            <lightning-formatted-date-time 
+                                value={file.CreatedDate} 
+                                year="numeric" 
+                                month="short" 
+                                day="2-digit">
+                            </lightning-formatted-date-time>
+                            &nbsp;<b>•</b>&nbsp;{file.fileSize}&nbsp;<b>•</b>&nbsp;{file.FileExtension}
+                        </p>
+                    </div>
+                </template>
+            </template>
+        </div>
+
+        <!-- Footer link to full list -->
+        <p slot="footer" style="text-align:center;">
+            <a href="javascript:void(0);" onclick={navigateToFullList}>View All</a>
+        </p>
+    </lightning-card>
+</template>
